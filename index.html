@@ -1,0 +1,2944 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry | Writing Proofs | VPrep WV</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e8f0f7;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #00000020;
+}
+
+header, footer {
+    background: linear-gradient(135deg,#14532d,#166534,#14532d);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border: 6px solid #b91c1c;
+}
+
+header h1 { font-size: 36px; }
+header h2, footer h2 { color: #fde68a; }
+
+.decorations {
+    font-size: 32px;
+    letter-spacing: 5px;
+}
+
+.essential {
+    background: white;
+    color: #14532d;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+section {
+    padding: 25px;
+    border-left: 7px solid var(--accent);
+    background: var(--light);
+    margin-bottom: 5px;
+}
+
+.section-title {
+    background: var(--accent);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 0;
+}
+
+.blue { --accent:#1d4ed8; --light:#eff6ff; }
+.green { --accent:#15803d; --light:#f0fdf4; }
+.purple { --accent:#7e22ce; --light:#faf5ff; }
+.gold { --accent:#92400e; --light:#fffbeb; }
+.red { --accent:#b91c1c; --light:#fef2f2; }
+.orange { --accent:#c2410c; --light:#fff7ed; }
+.teal { --accent:#0f766e; --light:#f0fdfa; }
+.pink { --accent:#be185d; --light:#fdf2f8; }
+.indigo { --accent:#4338ca; --light:#eef2ff; }
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 16px 0;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent,#15803d);
+    box-shadow: 0 3px 8px #0000000d;
+}
+
+.card h3 {
+    color: var(--accent,#15803d);
+    margin-top: 0;
+}
+
+details { margin-top: 15px; }
+
+summary {
+    background: var(--accent,#166534);
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: filter .2s;
+}
+
+summary:hover { filter: brightness(1.15); }
+
+details[open] summary { background: #475569; }
+
+.answer {
+    background: #dcfce7;
+    border: 2px solid #86efac;
+    color: #14532d;
+    padding: 16px;
+    margin-top: 8px;
+    border-radius: 9px;
+}
+
+.notice {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.success {
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.formula {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th {
+    background: var(--accent,#166534);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+tr:nth-child(even) { background: #f1f5f9; }
+tr:nth-child(odd) { background: white; }
+
+.proof th:first-child { background:#1d4ed8; }
+.proof th:last-child { background:#15803d; }
+.proof td:first-child { background:#eff6ff; }
+.proof td:last-child { background:#f0fdf4; }
+.proof td.blank { background:#fef3c7; }
+.proof td.correct { background:#bbf7d0; font-weight:bold; }
+
+.choice {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    background: #f1f5f9;
+    padding: 18px;
+}
+
+.nav a {
+    background: #166534;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.nav a:hover { background:#b91c1c; }
+
+.top-button {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #166534;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    box-shadow: 0 3px 12px #00000030;
+}
+
+.center { text-align: center; }
+
+.given {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.prove {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.diagram {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.chain {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.chain span {
+    padding: 12px;
+    border-radius: 9px;
+}
+
+@media(max-width:600px) {
+    body { padding: 0; }
+    section { padding: 15px; }
+    .card { padding: 14px; }
+    header h1 { font-size: 26px; }
+    .decorations { font-size: 23px; }
+    .formula { font-size: 20px; }
+    td, th { padding: 8px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none; }
+}
+</style>
+</head>
+
+<body id="top">
+<div class="container">
+
+<!-- CHRISTMAS HEADER -->
+
+<header>
+
+<div class="decorations">
+❄️ 🎄 📐 🐾 📐 🎄 ❄️
+</div>
+
+<h1>GEOMETRY: WRITING PROOFS</h1>
+
+<h2>Module 2: Logic and Proofs</h2>
+
+<p>💙💛 Virtual Preparatory Academy of West Virginia 💛💙</p>
+
+<p>🐾 Geometry • Periods 1 &amp; 4 • 50 Minutes</p>
+
+<div class="essential">
+
+<h2 style="color:#14532d;">
+🎯 Essential Question
+</h2>
+
+<h2 style="color:#14532d;">
+How do you write a proof?
+</h2>
+
+</div>
+
+<p style="color:#fde68a;font-size:20px;">
+🎁 Give Yourself the Gift of Mathematical Reasoning! 🎁
+</p>
+
+</header>
+
+<!-- NAVIGATION MENU -->
+
+<nav class="nav">
+
+<a href="#standards">🎯 Standards</a>
+<a href="#overview">📚 Overview</a>
+<a href="#materials">🧰 Materials</a>
+<a href="#warmup">🔔 Warm-Up</a>
+<a href="#ido">👨‍🏫 I DO</a>
+<a href="#wedo">🤝 WE DO</a>
+<a href="#youdo">✏️ YOU DO</a>
+<a href="#differentiation">🌈 Differentiation</a>
+<a href="#exit">🎟️ Exit Ticket</a>
+<a href="#assessment">📊 Assessment</a>
+
+</nav>
+
+<!-- SECTION 1 -->
+
+<section class="blue" id="standards">
+
+<h2 class="section-title">
+🟦 1. WV State Standards &amp; Learning Targets
+</h2>
+
+<h3>📚 Suggested Standards Alignment</h3>
+
+<ul>
+
+<li>
+<strong>HSG-CO.C.9:</strong>
+Prove theorems about lines and angles.
+</li>
+
+<li>
+<strong>MP2:</strong>
+Reason abstractly and quantitatively.
+</li>
+
+<li>
+<strong>MP3:</strong>
+Construct viable arguments and critique the reasoning of others.
+</li>
+
+<li>
+<strong>MP6:</strong>
+Attend to precision.
+</li>
+
+<li>
+<strong>MP7:</strong>
+Look for and make use of structure.
+</li>
+
+</ul>
+
+<h3>🎯 Learning Objectives</h3>
+
+<p>Students will:</p>
+
+<ol>
+
+<li>Explain types of justifications that can be used in a geometric proof.</li>
+
+<li>Verify that a proof is correct.</li>
+
+<li>Write a formal proof using logic statements.</li>
+
+<li>Organize statements and reasons in a two-column proof.</li>
+
+<li>Identify and correct errors in mathematical reasoning.</li>
+
+</ol>
+
+<div class="card">
+
+<h3>⭐ I CAN Statements</h3>
+
+<p>✅ I CAN identify different types of mathematical proofs.</p>
+
+<p>✅ I CAN distinguish between statements and reasons.</p>
+
+<p>✅ I CAN justify each step of a proof.</p>
+
+<p>✅ I CAN verify whether a proof is correct.</p>
+
+<p>✅ I CAN complete and write a formal two-column proof.</p>
+
+</div>
+
+<div class="success center">
+
+<h3>🏆 Success Criteria</h3>
+
+<strong>
+I will demonstrate mastery by correctly completing,
+justifying, and evaluating mathematical proofs
+with at least 80% accuracy.
+</strong>
+
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="green" id="overview">
+
+<h2 class="section-title">
+🟩 2. Lesson Guide / Overview
+</h2>
+
+<h3>🎄 Building a Proof One Step at a Time</h3>
+
+<p>
+A mathematical proof is a logical argument that
+demonstrates why a mathematical statement is true.
+</p>
+
+<p>
+Each statement must be supported by a valid reason,
+such as a definition, property, postulate, theorem,
+given fact, or logical deduction.
+</p>
+
+<div class="chain">
+
+<span style="background:#dbeafe;color:#1e40af;">
+📌 Given Information
+</span>
+
+→
+
+<span style="background:#fef3c7;color:#92400e;">
+🧠 Logical Reasoning
+</span>
+
+→
+
+<span style="background:#dcfce7;color:#166534;">
+🎯 Proven Conclusion
+</span>
+
+</div>
+
+<h3>🧠 Prior Knowledge / Skills Needed</h3>
+
+<ul>
+
+<li>Define different types of proof formats.</li>
+<li>Order statements logically.</li>
+<li>Write an informal proof.</li>
+<li>Identify mathematical properties.</li>
+<li>Apply definitions and postulates.</li>
+<li>Recognize valid logical statements.</li>
+
+</ul>
+
+<h3>🔑 Key Vocabulary</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Vocabulary</th>
+<th>Definition</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr style="background:#dbeafe;">
+<td><strong>📝 Formal Proof</strong></td>
+<td>A logical argument with justified statements that establishes a conclusion.</td>
+</tr>
+
+<tr style="background:#dcfce7;">
+<td><strong>💡 Justify</strong></td>
+<td>Provide a valid reason explaining why a statement is true.</td>
+</tr>
+
+<tr style="background:#fef3c7;">
+<td><strong>🧠 Logic Statements</strong></td>
+<td>Statements used in an organized mathematical argument.</td>
+</tr>
+
+<tr style="background:#f3e8ff;">
+<td><strong>🔑 Reasons</strong></td>
+<td>Definitions, properties, postulates, theorems, or logical rules that support statements.</td>
+</tr>
+
+<tr style="background:#fce7f3;">
+<td><strong>🔍 Verify</strong></td>
+<td>Check that every statement and justification is correct.</td>
+</tr>
+
+<tr style="background:#e0f2fe;">
+<td><strong>📌 Given</strong></td>
+<td>Information provided at the beginning of a proof.</td>
+</tr>
+
+<tr style="background:#dcfce7;">
+<td><strong>🎯 Prove</strong></td>
+<td>The conclusion that must be established.</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<h3>📐 Types of Proofs</h3>
+
+<div class="card blue">
+
+<h3>🔵 Two-Column Proof</h3>
+
+<p>
+Organizes statements in the left column and their
+corresponding reasons in the right column.
+</p>
+
+</div>
+
+<div class="card green">
+
+<h3>🟢 Paragraph Proof</h3>
+
+<p>
+Explains mathematical reasoning using complete
+sentences arranged in a logical paragraph.
+</p>
+
+</div>
+
+<div class="card purple">
+
+<h3>🟣 Flowchart Proof</h3>
+
+<p>
+Uses boxes and arrows to illustrate how statements
+and reasons connect to reach a conclusion.
+</p>
+
+</div>
+
+<h3>⏰ Instructional Schedule</h3>
+
+<table>
+
+<thead>
+<tr><th>Time</th><th>Activity</th></tr>
+</thead>
+
+<tbody>
+
+<tr style="background:#fef3c7;">
+<td>5 Minutes</td>
+<td>🔔 Warm-Up / Bell Ringer</td>
+</tr>
+
+<tr style="background:#fee2e2;">
+<td>12 Minutes</td>
+<td>👨‍🏫 I DO – Direct Instruction</td>
+</tr>
+
+<tr style="background:#ffedd5;">
+<td>13 Minutes</td>
+<td>🤝 WE DO – Guided Practice</td>
+</tr>
+
+<tr style="background:#ccfbf1;">
+<td>15 Minutes</td>
+<td>✏️ YOU DO – Independent Practice</td>
+</tr>
+
+<tr style="background:#dbeafe;">
+<td>5 Minutes</td>
+<td>🎟️ Closure &amp; Exit Ticket</td>
+</tr>
+
+<tr style="background:#166534;color:white;">
+<td><strong>50 Minutes</strong></td>
+<td><strong>Total Instructional Time</strong></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="purple" id="materials">
+
+<h2 class="section-title">
+🟪 3. Materials &amp; Resources
+</h2>
+
+<ul>
+
+<li>💻 MyAMPs Geometry – Writing Proofs Lesson</li>
+<li>📚 Canvas Geometry Course</li>
+<li>📝 Student Notebook or Digital Whiteboard</li>
+<li>📐 Two-Column Proof Templates</li>
+<li>🌈 Color-Coded Statements and Reasons</li>
+<li>💬 Virtual Classroom Chat</li>
+<li>📊 Interactive Polls and Comprehension Checks</li>
+<li>🎟️ Exit Ticket</li>
+<li>🧮 Supplemental IXL or DeltaMath Practice</li>
+
+</ul>
+
+<h3>🎁 Mathematical Justifications Reference Chart</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Property or Reason</th>
+<th>Example</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr style="background:#dbeafe;">
+<td><strong>Given</strong></td>
+<td>Information provided in the problem.</td>
+</tr>
+
+<tr style="background:#dcfce7;">
+<td><strong>Reflexive Property of Equality</strong></td>
+<td>AB = AB</td>
+</tr>
+
+<tr style="background:#fef3c7;">
+<td><strong>Symmetric Property of Equality</strong></td>
+<td>If AB = CD, then CD = AB.</td>
+</tr>
+
+<tr style="background:#f3e8ff;">
+<td><strong>Transitive Property of Equality</strong></td>
+<td>If AB = CD and CD = EF, then AB = EF.</td>
+</tr>
+
+<tr style="background:#fce7f3;">
+<td><strong>Substitution Property</strong></td>
+<td>If x = 5, replace x with 5 in an expression.</td>
+</tr>
+
+<tr style="background:#e0f2fe;">
+<td><strong>Addition Property of Equality</strong></td>
+<td>If x − 4 = 8, then x = 12.</td>
+</tr>
+
+<tr style="background:#dcfce7;">
+<td><strong>Subtraction Property of Equality</strong></td>
+<td>If x + 7 = 15, then x = 8.</td>
+</tr>
+
+<tr style="background:#ffedd5;">
+<td><strong>Multiplication Property of Equality</strong></td>
+<td>If x/3 = 4, then x = 12.</td>
+</tr>
+
+<tr style="background:#fef3c7;">
+<td><strong>Division Property of Equality</strong></td>
+<td>If 5x = 20, then x = 4.</td>
+</tr>
+
+<tr style="background:#dbeafe;">
+<td><strong>Definition of Midpoint</strong></td>
+<td>If M is the midpoint of AB, then AM = MB.</td>
+</tr>
+
+<tr style="background:#dcfce7;">
+<td><strong>Segment Addition Postulate</strong></td>
+<td>If B is between A and C, then AB + BC = AC.</td>
+</tr>
+
+<tr style="background:#f3e8ff;">
+<td><strong>Vertical Angles Theorem</strong></td>
+<td>Vertical angles are congruent.</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="notice">
+
+<strong>🎄 Remember!</strong>
+
+<p>
+A postulate is accepted as true without proof.
+A theorem is a mathematical statement that has
+been proven true.
+</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="gold" id="warmup">
+
+<h2 class="section-title">
+🟨 4. Warm-Up / Bell Ringer
+</h2>
+
+<h3>🔔 Wake Up Your Mathematical Brain!</h3>
+
+<p>Attempt each question before revealing the answer.</p>
+
+<div class="card green">
+
+<h3>🎄 Question 1</h3>
+
+<p>Solve the equation:</p>
+
+<div class="formula">x + 8 = 15</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<p><strong>✅ x = 7</strong></p>
+
+<p>x + 8 − 8 = 15 − 8</p>
+
+<p>
+💡 Subtraction Property of Equality.
+Subtract 8 from both sides.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 2</h3>
+
+<p>If AB = CD, then CD = AB.</p>
+
+<p><strong>Which property is illustrated?</strong></p>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Symmetric Property of Equality</strong>
+
+<p>The two sides of the equation switch positions.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🎁 Question 3</h3>
+
+<p>If PQ = RS and RS = TU, what can you conclude?</p>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ PQ = TU</strong>
+
+<p>💡 Transitive Property of Equality.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>❄️ Question 4</h3>
+
+<p>
+Point M is the midpoint of segment AB.
+What does this tell us about AM and MB?
+</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 400 110"
+role="img"
+aria-label="Segment AB with midpoint M and congruent halves">
+
+<line x1="40" y1="55" x2="360" y2="55"
+stroke="#1d4ed8" stroke-width="4"/>
+
+<circle cx="40" cy="55" r="5" fill="#1e293b"/>
+<circle cx="200" cy="55" r="5" fill="#1e293b"/>
+<circle cx="360" cy="55" r="5" fill="#1e293b"/>
+
+<line x1="120" y1="45" x2="120" y2="65"
+stroke="#15803d" stroke-width="4"/>
+
+<line x1="280" y1="45" x2="280" y2="65"
+stroke="#15803d" stroke-width="4"/>
+
+<g font-size="20" font-weight="bold" fill="#1e293b">
+
+<text x="33" y="88">A</text>
+<text x="191" y="88">M</text>
+<text x="353" y="88">B</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ AM = MB</strong>
+
+<p>
+💡 Definition of Midpoint:
+A midpoint divides a segment into two congruent segments.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="red" id="ido">
+
+<h2 class="section-title">
+🟥 5. I DO – Direct Instruction
+</h2>
+
+<h3>👨‍🏫 Teacher Modeling</h3>
+
+<div class="card green">
+
+<h3>🎄 Steps for Writing a Formal Proof</h3>
+
+<ol>
+
+<li><strong>Identify the Given:</strong> What information is provided?</li>
+
+<li><strong>Identify what to Prove:</strong> What conclusion must be established?</li>
+
+<li><strong>Plan:</strong> Determine which properties, definitions, and theorems connect the information.</li>
+
+<li><strong>Write:</strong> Organize the statements in a logical order.</li>
+
+<li><strong>Justify:</strong> Provide a valid reason for every statement.</li>
+
+<li><strong>Verify:</strong> Check that the final statement matches what must be proven.</li>
+
+</ol>
+
+</div>
+
+<!-- EXAMPLE 1 -->
+
+<div class="card blue">
+
+<h3>📐 Example 1 – Algebraic Two-Column Proof</h3>
+
+<p class="given">📌 Given: 3x + 6 = 21</p>
+
+<p class="prove">🎯 Prove: x = 5</p>
+
+<div class="table-wrap">
+
+<table class="proof">
+
+<thead>
+
+<tr>
+<th>📝 Statements</th>
+<th>💡 Reasons</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 3x + 6 = 21</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 3x = 15</td>
+<td>2. Subtraction Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td class="correct">3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="success">
+
+<strong>🔍 Verification:</strong>
+
+<p>3(5) + 6 = 21</p>
+
+<p>15 + 6 = 21</p>
+
+<p>21 = 21 ✅</p>
+
+</div>
+
+</div>
+
+<!-- EXAMPLE 2 -->
+
+<div class="card green">
+
+<h3>🎁 Example 2 – Geometric Two-Column Proof</h3>
+
+<p class="given">📌 Given: M is the midpoint of AB.</p>
+
+<p class="given">AB = 18</p>
+
+<p class="prove">🎯 Prove: AM = 9</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 400 135"
+role="img"
+aria-label="Segment AB has length 18 and midpoint M">
+
+<line x1="40" y1="65" x2="360" y2="65"
+stroke="#1d4ed8" stroke-width="4"/>
+
+<circle cx="40" cy="65" r="5" fill="#1e293b"/>
+<circle cx="200" cy="65" r="5" fill="#1e293b"/>
+<circle cx="360" cy="65" r="5" fill="#1e293b"/>
+
+<line x1="120" y1="55" x2="120" y2="75"
+stroke="#15803d" stroke-width="4"/>
+
+<line x1="280" y1="55" x2="280" y2="75"
+stroke="#15803d" stroke-width="4"/>
+
+<g font-size="20" font-weight="bold" fill="#1e293b">
+
+<text x="33" y="98">A</text>
+<text x="191" y="98">M</text>
+<text x="353" y="98">B</text>
+<text x="162" y="30" fill="#b91c1c">AB = 18</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<div class="table-wrap">
+
+<table class="proof">
+
+<thead>
+
+<tr>
+<th>📝 Statements</th>
+<th>💡 Reasons</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. M is the midpoint of AB; AB = 18.</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. AM = MB</td>
+<td>2. Definition of Midpoint</td>
+</tr>
+
+<tr>
+<td>3. AM + MB = AB</td>
+<td>3. Segment Addition Postulate</td>
+</tr>
+
+<tr>
+<td>4. AM + AM = 18</td>
+<td>4. Substitution Property</td>
+</tr>
+
+<tr>
+<td>5. 2AM = 18</td>
+<td>5. Combine Like Terms</td>
+</tr>
+
+<tr>
+<td>6. AM = 9</td>
+<td class="correct">6. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- EXAMPLE 3 -->
+
+<div class="card purple">
+
+<h3>⭐ Example 3 – Paragraph Proof</h3>
+
+<p class="given">📌 Given: AB = CD and CD = EF</p>
+
+<p class="prove">🎯 Prove: AB = EF</p>
+
+<div class="answer">
+
+<p>
+Since AB = CD and CD = EF are given,
+AB = EF by the Transitive Property of Equality.
+Therefore, the desired conclusion has been proven.
+</p>
+
+</div>
+
+</div>
+
+<!-- EXAMPLE 4 -->
+
+<div class="card gold">
+
+<h3>🔗 Example 4 – Flowchart Proof</h3>
+
+<div class="chain">
+
+<span style="background:#dbeafe;color:#1e40af;">
+AB = CD<br>Given
+</span>
+
+<span style="background:#dbeafe;color:#1e40af;">
+CD = EF<br>Given
+</span>
+
+</div>
+
+<div class="center" style="font-size:30px;">⬇️</div>
+
+<div class="formula" style="color:#166534;">
+
+AB = EF
+
+<p style="font-size:16px;">
+Transitive Property of Equality
+</p>
+
+</div>
+
+</div>
+
+<!-- ERROR ANALYSIS -->
+
+<div class="warning">
+
+<h3>🚨 Example 5 – Verify a Proof</h3>
+
+<p>A student wrote the following proof:</p>
+
+<div class="table-wrap">
+
+<table class="proof">
+
+<thead>
+
+<tr>
+<th>📝 Statements</th>
+<th>💡 Reasons</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 4x − 8 = 16</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 4x = 24</td>
+<td style="background:#fecaca;">
+2. Subtraction Property of Equality
+</td>
+</tr>
+
+<tr>
+<td>3. x = 6</td>
+<td>3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p><strong>🔍 What is wrong with this proof?</strong></p>
+
+<details>
+
+<summary>🎁 Reveal the Error and Correction</summary>
+
+<div class="answer">
+
+<p>
+<strong>❌ The reason in Step 2 is incorrect.</strong>
+</p>
+
+<p>
+The student added 8 to both sides,
+so the correct reason is the
+<strong>Addition Property of Equality.</strong>
+</p>
+
+<p>✅ The final answer, x = 6, is correct.</p>
+
+<p>
+A proof must have correct statements
+AND correct reasons.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<!-- I DO CHECKS -->
+
+<h3>💬 Check for Understanding</h3>
+
+<div class="card green">
+
+<h3>🎄 Question 1</h3>
+
+<p>What is the purpose of a mathematical proof?</p>
+
+<details>
+
+<summary>🎁 Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>
+✅ To demonstrate that a mathematical statement
+is true using logical reasoning and valid justifications.
+</strong>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🎁 Question 2</h3>
+
+<p>What belongs in the right column of a two-column proof?</p>
+
+<details>
+
+<summary>🎁 Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Reasons or justifications.</strong>
+
+<p>The left column contains the statements.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 3</h3>
+
+<p>
+If the final answer is correct but one reason is incorrect,
+is the proof valid as written?
+</p>
+
+<details>
+
+<summary>🎁 Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>❌ No.</strong>
+
+<p>Every statement must have a valid justification.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>❄️ Question 4</h3>
+
+<p>What should the final statement of a proof establish?</p>
+
+<details>
+
+<summary>🎁 Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>
+✅ The conclusion identified in the Prove statement.
+</strong>
+
+</div>
+
+</details>
+
+</div>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="orange" id="wedo">
+
+<h2 class="section-title">
+🟧 6. WE DO – Guided Practice
+</h2>
+
+<h3>🤝 Let's Work Together!</h3>
+
+<p>
+Participate using your microphone,
+classroom chat, polls, or digital whiteboard.
+</p>
+
+<div class="card green">
+
+<h3>🎄 Question 1 – Complete the Reasons</h3>
+
+<p class="given">📌 Given: 5x + 7 = 32</p>
+
+<p class="prove">🎯 Prove: x = 5</p>
+
+<div class="table-wrap">
+
+<table class="proof">
+
+<thead>
+
+<tr>
+<th>📝 Statements</th>
+<th>💡 Reasons</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 5x + 7 = 32</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 5x = 25</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<details>
+
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 5x + 7 = 32</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 5x = 25</td>
+<td class="correct">2. Subtraction Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td class="correct">3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p>💡 Subtract 7, then divide both sides by 5.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🎁 Question 2 – Complete the Statement</h3>
+
+<p class="given">📌 Given: AB = CD and CD = EF</p>
+
+<p class="prove">🎯 Prove: AB = EF</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. AB = CD</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. CD = EF</td>
+<td>2. Given</td>
+</tr>
+
+<tr>
+<td class="blank">3. ❓ __________</td>
+<td>3. Transitive Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Step 3: AB = EF</strong>
+
+<p>
+The Transitive Property connects the two
+equalities through CD.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>⛄ Question 3 – Segment Addition</h3>
+
+<p>
+Point B is between A and C.
+AB = 9 and BC = 6.
+</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 400 130"
+role="img"
+aria-label="Segment AC with B between A and C, AB equals 9 and BC equals 6">
+
+<line x1="40" y1="60" x2="360" y2="60"
+stroke="#1d4ed8" stroke-width="4"/>
+
+<circle cx="40" cy="60" r="5" fill="#1e293b"/>
+<circle cx="232" cy="60" r="5" fill="#1e293b"/>
+<circle cx="360" cy="60" r="5" fill="#1e293b"/>
+
+<g font-size="20" font-weight="bold" fill="#1e293b">
+
+<text x="33" y="95">A</text>
+<text x="225" y="95">B</text>
+<text x="353" y="95">C</text>
+
+<text x="128" y="35" fill="#15803d">9</text>
+<text x="288" y="35" fill="#b91c1c">6</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<p><strong>Find AC and justify your answer.</strong></p>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<p><strong>AB + BC = AC</strong></p>
+
+<p>9 + 6 = AC</p>
+
+<p><strong>✅ AC = 15</strong></p>
+
+<p>💡 Segment Addition Postulate.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>❄️ Question 4 – Error Analysis</h3>
+
+<p>A student wrote:</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 2x + 4 = 18</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 2x = 14</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 7</td>
+<td>3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p><strong>Identify and correct the error.</strong></p>
+
+<details>
+
+<summary>🎁 Reveal Correction</summary>
+
+<div class="answer">
+
+<strong>
+✅ Step 2 should use the Subtraction Property of Equality.
+</strong>
+
+<p>Subtract 4 from both sides to obtain 2x = 14.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card gold">
+
+<h3>⭐ Question 5 – Complete the Midpoint Proof</h3>
+
+<p class="given">📌 Given: M is the midpoint of AB; AB = 24.</p>
+
+<p class="prove">🎯 Prove: AM = 12</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. M is the midpoint of AB; AB = 24.</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. AM = MB</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+
+<tr>
+<td>3. AM + MB = AB</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+
+<tr>
+<td class="blank">4. ❓ __________</td>
+<td>4. Substitution and Simplification</td>
+</tr>
+
+<tr>
+<td>5. AM = 12</td>
+<td class="blank">5. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. M is the midpoint of AB; AB = 24.</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. AM = MB</td>
+<td class="correct">2. Definition of Midpoint</td>
+</tr>
+
+<tr>
+<td>3. AM + MB = AB</td>
+<td class="correct">3. Segment Addition Postulate</td>
+</tr>
+
+<tr>
+<td class="correct">4. 2AM = 24</td>
+<td>4. Substitution and Simplification</td>
+</tr>
+
+<tr>
+<td>5. AM = 12</td>
+<td class="correct">5. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p>💡 Each half of the segment measures 12.</p>
+
+</div>
+
+</details>
+
+</div>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="teal" id="youdo">
+
+<h2 class="section-title">
+🟢 7. YOU DO – Independent Practice
+</h2>
+
+<h3>✏️ Show What You Know!</h3>
+
+<div class="notice">
+
+<strong>
+⚠️ Complete each question independently
+BEFORE clicking the answer button!
+</strong>
+
+</div>
+
+<div class="card green">
+
+<h3>🎄 Question 1 – Identify the Property</h3>
+
+<p>If AB = CD, then CD = AB.</p>
+
+<div class="choice">A. Reflexive Property</div>
+<div class="choice">B. Transitive Property</div>
+<div class="choice">C. Substitution Property</div>
+<div class="choice">D. Symmetric Property</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ D. Symmetric Property of Equality</strong>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🎁 Question 2 – Identify the Justification</h3>
+
+<p>If PQ = RS and RS = TU, then PQ = TU.</p>
+
+<div class="choice">A. Transitive Property</div>
+<div class="choice">B. Reflexive Property</div>
+<div class="choice">C. Symmetric Property</div>
+<div class="choice">D. Addition Property</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ A. Transitive Property of Equality</strong>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 3 – Complete the Proof</h3>
+
+<p class="given">📌 Given: 8x − 12 = 44</p>
+
+<p class="prove">🎯 Prove: x = 7</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 8x − 12 = 44</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="blank">2. ❓ __________</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 7</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 8x − 12 = 44</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="correct">2. 8x = 56</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 7</td>
+<td class="correct">3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>❄️ Question 4 – Definition of Midpoint</h3>
+
+<p>M is the midpoint of segment XY.</p>
+
+<p><strong>Which statement must be true?</strong></p>
+
+<div class="choice">A. XM = XY</div>
+<div class="choice">B. XM = MY</div>
+<div class="choice">C. MY = XY</div>
+<div class="choice">D. XM = 2MY</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ B. XM = MY</strong>
+
+<p>💡 Definition of Midpoint.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card gold">
+
+<h3>🔔 Question 5 – Postulate or Theorem?</h3>
+
+<p>What is the difference between a postulate and a theorem?</p>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<p>
+<strong>✅ Postulate:</strong>
+A statement accepted as true without proof.
+</p>
+
+<p>
+<strong>Theorem:</strong>
+A mathematical statement that has been proven true.
+</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🦌 Question 6 – Vertical Angles Proof</h3>
+
+<p class="given">📌 Given: ∠1 and ∠2 are vertical angles.</p>
+
+<p class="prove">🎯 Prove: ∠1 ≅ ∠2</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 400 220"
+role="img"
+aria-label="Two intersecting lines with vertical angles 1 and 2">
+
+<line x1="60" y1="30" x2="340" y2="190"
+stroke="#1d4ed8" stroke-width="4"/>
+
+<line x1="60" y1="190" x2="340" y2="30"
+stroke="#15803d" stroke-width="4"/>
+
+<circle cx="200" cy="110" r="5" fill="#1e293b"/>
+
+<g font-size="23" font-weight="bold" fill="#1e293b">
+
+<text x="193" y="65">1</text>
+<text x="193" y="170">2</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. ∠1 and ∠2 are vertical angles.</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. ∠1 ≅ ∠2</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Vertical Angles Theorem</strong>
+
+<p>Vertical angles are congruent.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card teal">
+
+<h3>🧤 Question 7 – Write a Formal Proof</h3>
+
+<p class="given">📌 Given: 4x + 9 = 37</p>
+
+<p class="prove">🎯 Prove: x = 7</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 4x + 9 = 37</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="blank">2. ❓ __________</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+
+<tr>
+<td class="blank">3. ❓ __________</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 4x + 9 = 37</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="correct">2. 4x = 28</td>
+<td class="correct">2. Subtraction Property of Equality</td>
+</tr>
+
+<tr>
+<td class="correct">3. x = 7</td>
+<td class="correct">3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card pink">
+
+<h3>🛷 Question 8 – Verify the Proof</h3>
+
+<p>Determine whether the following proof is correct.</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 6x − 5 = 31</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 6x = 36</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 6</td>
+<td>3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p>Is every statement and reason correct? Explain.</p>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Yes! The proof is correct.</strong>
+
+<p>Add 5 to both sides, then divide by 6.</p>
+
+<p>Verification: 6(6) − 5 = 31.</p>
+
+<p>36 − 5 = 31. ✔️</p>
+
+</div>
+
+</details>
+
+</div>
+
+<!-- BONUS CHALLENGE -->
+
+<div class="card gold">
+
+<h3 class="center">
+🌟 BONUS CHRISTMAS CHALLENGE 🌟
+</h3>
+
+<p class="given">📌 Given: M is the midpoint of AB.</p>
+
+<p>AM = 3x + 2</p>
+
+<p>MB = 5x − 8</p>
+
+<p class="prove">🎯 Prove: x = 5</p>
+
+<p>
+Write a two-column proof using the
+definition of midpoint and properties of equality.
+</p>
+
+<details>
+
+<summary>🎁 Reveal Bonus Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. M is the midpoint of AB.</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. AM = 3x + 2; MB = 5x − 8</td>
+<td>2. Given</td>
+</tr>
+
+<tr>
+<td>3. AM = MB</td>
+<td>3. Definition of Midpoint</td>
+</tr>
+
+<tr>
+<td>4. 3x + 2 = 5x − 8</td>
+<td>4. Substitution Property</td>
+</tr>
+
+<tr>
+<td>5. 2 = 2x − 8</td>
+<td>5. Subtraction Property of Equality</td>
+</tr>
+
+<tr>
+<td>6. 10 = 2x</td>
+<td>6. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>7. 5 = x</td>
+<td>7. Division Property of Equality</td>
+</tr>
+
+<tr>
+<td class="correct">8. x = 5</td>
+<td class="correct">8. Symmetric Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<h3 class="center">
+🏆 Excellent Mathematical Reasoning!
+</h3>
+
+</div>
+
+</details>
+
+</div>
+
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="pink" id="differentiation">
+
+<h2 class="section-title">
+🩷 8. Differentiation / Accommodations
+</h2>
+
+<div class="card green" style="background:#dcfce7;">
+
+<h3>🟢 Students Needing Additional Support</h3>
+
+<ul>
+
+<li>Provide color-coded statements and reasons.</li>
+<li>Supply mathematical property reference charts.</li>
+<li>Provide partially completed two-column proofs.</li>
+<li>Use sentence starters and guided notes.</li>
+<li>Break proofs into smaller steps.</li>
+<li>Model additional algebraic examples.</li>
+<li>Provide immediate feedback using answer-reveal buttons.</li>
+<li>Offer targeted small-group instruction.</li>
+
+</ul>
+
+</div>
+
+<div class="card blue" style="background:#dbeafe;">
+
+<h3>🔵 On-Level Students</h3>
+
+<ul>
+
+<li>Complete missing statements and reasons.</li>
+<li>Write formal two-column proofs independently.</li>
+<li>Identify appropriate mathematical properties.</li>
+<li>Verify mathematical arguments.</li>
+<li>Explain reasoning using mathematical vocabulary.</li>
+
+</ul>
+
+</div>
+
+<div class="card purple" style="background:#f3e8ff;">
+
+<h3>🟣 Advanced Students</h3>
+
+<ul>
+
+<li>Write multi-step geometric proofs.</li>
+<li>Compare different proof formats.</li>
+<li>Create original mathematical proofs.</li>
+<li>Identify and correct subtle reasoning errors.</li>
+<li>Explore alternative valid methods of proof.</li>
+
+</ul>
+
+</div>
+
+<div class="card red" style="background:#fee2e2;">
+
+<h3>❤️ IEP / 504 Accommodations</h3>
+
+<p>
+Provide accommodations according to
+individual student plans.
+</p>
+
+<ul>
+
+<li>Extended time</li>
+<li>Read-aloud support</li>
+<li>Chunked instructions</li>
+<li>Graphic organizers</li>
+<li>Frequent comprehension checks</li>
+<li>Small-group instruction</li>
+<li>Alternative response methods</li>
+<li>Additional teacher modeling</li>
+
+</ul>
+
+</div>
+
+<div class="card pink">
+
+<h3>💻 Virtual Learning Strategies</h3>
+
+<p>
+Students may demonstrate understanding through
+classroom chat, interactive polls, verbal explanations,
+digital whiteboards, or submitted written work.
+</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="green" id="exit">
+
+<h2 class="section-title">
+🟩 9. Closure &amp; Exit Ticket
+</h2>
+
+<h3>🎄 Let's Wrap Up Our Learning!</h3>
+
+<div class="card blue">
+
+<h3>📐 Remember the Proof Process</h3>
+
+<p>📌 Start with the given information.</p>
+<p>📝 Write statements in a logical order.</p>
+<p>💡 Justify every statement.</p>
+<p>🔍 Verify your reasoning.</p>
+<p>🎯 Establish the desired conclusion.</p>
+
+</div>
+
+<div style="background:#14532d;color:white;text-align:center;padding:22px;border-radius:12px;">
+
+<h2>🎟️ CHRISTMAS EXIT TICKET 🎟️</h2>
+
+<p style="color:#fde68a;font-size:20px;">
+
+<strong>
+5 Questions • 100 Points • 80% Mastery
+</strong>
+
+</p>
+
+<p>Each question is worth 20 points.</p>
+
+<p>Complete all questions before checking your answers.</p>
+
+</div>
+
+<div class="card green">
+
+<h3>🎁 Question 1 – 20 Points</h3>
+
+<p>What is the purpose of a mathematical proof?</p>
+
+<div class="choice">
+A. To guess the correct answer
+</div>
+
+<div class="choice">
+B. To establish that a statement is true using logical reasoning
+</div>
+
+<div class="choice">
+C. To memorize mathematical formulas
+</div>
+
+<div class="choice">
+D. To draw a geometric figure
+</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ B. To establish that a statement is true using logical reasoning.</strong>
+
+<p>💯 Correct answer: 20 points.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 2 – 20 Points</h3>
+
+<p>If AB = CD, then CD = AB.</p>
+
+<p>Which property justifies this statement?</p>
+
+<div class="choice">A. Transitive Property</div>
+<div class="choice">B. Reflexive Property</div>
+<div class="choice">C. Symmetric Property</div>
+<div class="choice">D. Substitution Property</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ C. Symmetric Property of Equality</strong>
+
+<p>💯 Correct answer: 20 points.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>❄️ Question 3 – 20 Points</h3>
+
+<p>Which reason justifies Step 2?</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 7x + 4 = 39</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td>2. 7x = 35</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td>3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ Subtraction Property of Equality</strong>
+
+<p>Subtract 4 from both sides.</p>
+
+<p>💯 Correct answer: 20 points.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>🔔 Question 4 – 20 Points</h3>
+
+<p>
+Point M is the midpoint of segment AB.
+Which statement must be true?
+</p>
+
+<div class="choice">A. AM = AB</div>
+<div class="choice">B. AM = MB</div>
+<div class="choice">C. MB = AB</div>
+<div class="choice">D. AM = 2MB</div>
+
+<details>
+
+<summary>🎁 Click to Reveal Answer</summary>
+
+<div class="answer">
+
+<strong>✅ B. AM = MB</strong>
+
+<p>💡 Definition of Midpoint.</p>
+
+<p>💯 Correct answer: 20 points.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="card gold">
+
+<h3>⭐ Question 5 – 20 Points</h3>
+
+<p class="given">📌 Given: 9x − 6 = 39</p>
+
+<p class="prove">🎯 Prove: x = 5</p>
+
+<p>Complete the missing statement and reason.</p>
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 9x − 6 = 39</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="blank">2. ❓ __________</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<details>
+
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+
+<div class="answer">
+
+<table class="proof">
+
+<thead>
+<tr><th>Statements</th><th>Reasons</th></tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1. 9x − 6 = 39</td>
+<td>1. Given</td>
+</tr>
+
+<tr>
+<td class="correct">2. 9x = 45</td>
+<td>2. Addition Property of Equality</td>
+</tr>
+
+<tr>
+<td>3. x = 5</td>
+<td class="correct">3. Division Property of Equality</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p>💯 Each missing entry is worth 10 points.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<!-- INTERACTIVE SELF-ASSESSMENT -->
+
+<div class="card green center">
+
+<h3>🏆 Calculate Your Exit Ticket Score!</h3>
+
+<p>
+Check each answer that you completed correctly
+before revealing the answers.
+</p>
+
+<div style="text-align:left;max-width:500px;margin:auto;">
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="20">
+Question 1 – 20 points
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="20">
+Question 2 – 20 points
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="20">
+Question 3 – 20 points
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="20">
+Question 4 – 20 points
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="10">
+Question 5 – Correct missing statement (10 points)
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" class="score-check" value="10">
+Question 5 – Correct missing reason (10 points)
+</label>
+</p>
+
+</div>
+
+<div id="scoreBox"
+aria-live="polite"
+style="background:#f1f5f9;padding:25px;border-radius:12px;margin-top:20px;">
+
+<div id="scoreValue"
+style="font-size:48px;font-weight:bold;">
+0%
+</div>
+
+<div id="scoreMessage">
+Select your correct answers above.
+</div>
+
+</div>
+
+<button type="button"
+onclick="resetScore()"
+style="background:#475569;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:15px;">
+
+🔄 Reset Score
+
+</button>
+
+<div class="success">
+
+<strong>🎯 Mastery Goal: At least 80%!</strong>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="indigo" id="assessment">
+
+<h2 class="section-title">
+🟪 10. Assessment / Evidence of Learning
+</h2>
+
+<h3>📊 Formative Assessment</h3>
+
+<p>Student understanding will be monitored through:</p>
+
+<ul>
+
+<li>🔔 Bell Ringer Responses</li>
+<li>💬 Classroom Discussion</li>
+<li>📊 Interactive Polls</li>
+<li>👨‍🏫 Teacher Questioning</li>
+<li>🤝 Guided Practice</li>
+<li>✏️ Independent Practice</li>
+<li>📐 Completion of Two-Column Proofs</li>
+<li>🔍 Error Analysis and Proof Verification</li>
+<li>🎁 Answer-Reveal Self-Checks</li>
+<li>🎟️ Exit Ticket Results</li>
+
+</ul>
+
+<h3>🎯 Mastery Expectations</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Score</th>
+<th>Performance Level</th>
+<th>Instructional Response</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr style="background:#dcfce7;">
+
+<td><strong>🟢 90–100%</strong></td>
+
+<td>Advanced Mastery</td>
+
+<td>Enrichment and extended reasoning</td>
+
+</tr>
+
+<tr style="background:#dbeafe;">
+
+<td><strong>🔵 80–89%</strong></td>
+
+<td>Mastery</td>
+
+<td>Continue to the next learning objective</td>
+
+</tr>
+
+<tr style="background:#fef3c7;">
+
+<td><strong>🟡 70–79%</strong></td>
+
+<td>Approaching Mastery</td>
+
+<td>Targeted review and reassessment</td>
+
+</tr>
+
+<tr style="background:#ffedd5;">
+
+<td><strong>🟠 60–69%</strong></td>
+
+<td>Developing Understanding</td>
+
+<td>Small-group reteaching</td>
+
+</tr>
+
+<tr style="background:#fee2e2;">
+
+<td><strong>🔴 Below 60%</strong></td>
+
+<td>Additional Support Needed</td>
+
+<td>Intensive support and reassessment</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card indigo">
+
+<h3>🔄 Reteaching &amp; Reassessment</h3>
+
+<p>
+Students scoring below <strong>80%</strong>
+will receive targeted support focusing on:
+</p>
+
+<ul>
+
+<li>Identifying given information.</li>
+<li>Identifying the conclusion to be proven.</li>
+<li>Selecting appropriate mathematical properties.</li>
+<li>Organizing statements logically.</li>
+<li>Providing valid justifications.</li>
+<li>Completing two-column proofs.</li>
+<li>Verifying and correcting mathematical arguments.</li>
+
+</ul>
+
+<p>
+Students will have an opportunity to reassess
+following additional instruction.
+</p>
+
+</div>
+
+<div class="card purple" style="background:#f3e8ff;">
+
+<h3>✨ MAGIC Instructional Alignment</h3>
+
+<p>⭐ Clear learning objectives and success criteria</p>
+
+<p>⭐ Explicit teacher modeling</p>
+
+<p>⭐ Meaningful student engagement</p>
+
+<p>⭐ Frequent checks for understanding</p>
+
+<p>⭐ Differentiated instructional support</p>
+
+<p>⭐ Data-driven instructional decisions</p>
+
+<p>⭐ Opportunities for mastery and reassessment</p>
+
+</div>
+
+<div class="card indigo">
+
+<h3>📝 Teacher Reflection</h3>
+
+<p>☐ Were students able to identify appropriate justifications?</p>
+
+<p>☐ Could students distinguish statements from reasons?</p>
+
+<p>☐ Could students independently complete two-column proofs?</p>
+
+<p>☐ Were students able to verify and correct mathematical arguments?</p>
+
+<p>☐ Which students need additional small-group instruction?</p>
+
+<p>☐ What percentage of students achieved mastery?</p>
+
+</div>
+
+</section>
+
+<!-- CHRISTMAS FOOTER -->
+
+<footer>
+
+<div class="decorations">
+🎄 ❄️ 🎁 🔔 ⭐ 🔔 🎁 ❄️ 🎄
+</div>
+
+<h2>
+🏆 YOUR MATHEMATICAL SUCCESS FORMULA 🏆
+</h2>
+
+<div class="essential">
+
+<h2 style="color:#14532d;">
+
+TRUE STATEMENTS + VALID JUSTIFICATIONS
+= A CORRECT PROOF
+
+</h2>
+
+</div>
+
+<p style="font-size:22px;">
+
+🎁 Give Yourself the Gift of Learning! 🎁
+
+</p>
+
+<p style="color:#fde68a;font-size:20px;">
+
+<strong>
+⭐ Make Your Mathematical Reasoning Merry and Bright! ⭐
+</strong>
+
+</p>
+
+<p>
+Think Logically. Justify Carefully. Prove Confidently.
+</p>
+
+<h2 style="color:white;">
+
+🐾 You've Got This, Mountain Lions! 💙💛
+
+</h2>
+
+<div class="decorations">
+
+🎄 ❄️ 🔔 🎁 ⭐ 🎁 🔔 ❄️ 🎄
+
+</div>
+
+<p style="color:#fde68a;">
+
+<strong>
+Making Spirits Bright, One Math Lesson at a Time!
+</strong>
+
+</p>
+
+</footer>
+
+</div>
+
+<a class="top-button" href="#top">
+⬆ Back to Top
+</a>
+
+<!-- EXIT TICKET SCORE CALCULATOR -->
+
+<script>
+
+const checks = document.querySelectorAll(".score-check");
+
+function updateScore() {
+
+    let score = 0;
+
+    checks.forEach(function(check) {
+
+        if (check.checked) {
+            score += Number(check.value);
+        }
+
+    });
+
+    const scoreValue = document.getElementById("scoreValue");
+    const scoreBox = document.getElementById("scoreBox");
+    const scoreMessage = document.getElementById("scoreMessage");
+
+    scoreValue.textContent = score + "%";
+
+    if (score >= 90) {
+
+        scoreBox.style.background = "#dcfce7";
+        scoreValue.style.color = "#166534";
+
+        scoreMessage.textContent =
+            "🏆 Advanced Mastery! Outstanding work, Mountain Lion!";
+
+    } else if (score >= 80) {
+
+        scoreBox.style.background = "#dbeafe";
+        scoreValue.style.color = "#1d4ed8";
+
+        scoreMessage.textContent =
+            "🎉 Mastery Achieved! Great job!";
+
+    } else if (score >= 70) {
+
+        scoreBox.style.background = "#fef3c7";
+        scoreValue.style.color = "#92400e";
+
+        scoreMessage.textContent =
+            "⭐ Almost there! Review and try again.";
+
+    } else if (score >= 60) {
+
+        scoreBox.style.background = "#ffedd5";
+        scoreValue.style.color = "#c2410c";
+
+        scoreMessage.textContent =
+            "📚 Additional practice will help you improve.";
+
+    } else {
+
+        scoreBox.style.background = "#fee2e2";
+        scoreValue.style.color = "#b91c1c";
+
+        scoreMessage.textContent =
+            "❤️ Keep practicing! Ask your teacher for support.";
+
+    }
+
+}
+
+checks.forEach(function(check) {
+
+    check.addEventListener("change", updateScore);
+
+});
+
+function resetScore() {
+
+    checks.forEach(function(check) {
+
+        check.checked = false;
+
+    });
+
+    document.getElementById("scoreValue").textContent = "0%";
+
+    document.getElementById("scoreValue").style.color = "#1e293b";
+
+    document.getElementById("scoreBox").style.background = "#f1f5f9";
+
+    document.getElementById("scoreMessage").textContent =
+        "Select your correct answers above.";
+
+}
+
+</script>
+
+</body>
+</html>
